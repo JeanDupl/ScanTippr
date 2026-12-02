@@ -161,10 +161,10 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
           </span>
           <input
             type="number"
-            placeholder="Your own amount, e.g. 150"
+            placeholder="Enter your own amount, e.g. 150"
             value={customAmount}
             onChange={(e) => { setCustomAmount(e.target.value); setSelectedAmount(0); }}
-            className="w-full border-2 border-gray-200 rounded-xl py-3 pl-10 pr-4 text-left text-lg focus:outline-none focus:border-blue-500 placeholder-gray-400 font-semibold transition-all duration-150"
+            className="w-full border-2 border-gray-200 rounded-xl py-3 pl-10 pr-4 text-left text-lg focus:outline-none focus:border-blue-500 placeholder-gray-400 placeholder:text-base font-semibold transition-all duration-150"
           />
         </div>
 
