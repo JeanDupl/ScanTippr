@@ -135,7 +135,7 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
         </div>
 
         {/* Amount selection */}
-        <p className="text-center text-gray-600 font-medium mb-3">Show your appreciation.</p>
+        <p className="text-center text-gray-900 font-bold text-2xl mb-3">Show your appreciation!</p>
         <div className="grid grid-cols-2 gap-3 mb-4">
           {amounts.map((amount) => (
             <button
