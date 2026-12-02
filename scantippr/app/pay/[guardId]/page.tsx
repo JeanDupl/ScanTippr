@@ -142,13 +142,14 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
               key={amount}
               onClick={() => { setSelectedAmount(amount); setCustomAmount(''); }}
               /* 5. Added transition and scale interaction (active:scale-[0.98]) */
-              className={`rounded-xl py-3 font-bold text-lg transition-all duration-150 active:scale-[0.98] border-2 ${
+              className={`relative rounded-xl py-3 font-bold text-lg transition-all duration-150 active:scale-[0.98] border-2 ${
                 selectedAmount === amount && !customAmount
                   ? 'bg-blue-500 text-white border-blue-500'
                   : 'border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white'
               }`}
             >
               R{amount}
+              {amount === 20 && (<span className="absolute -top-2 right-2 rounded-full bg-white border border-blue-500 text-blue-500 text-[10px] font-bold px-2 py-0.5">★ Popular</span>)}
             </button>
           ))}
         </div>
@@ -160,7 +161,7 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
           </span>
           <input
             type="number"
-            placeholder="Custom amount"
+            placeholder="Your own amount, e.g. 150"
             value={customAmount}
             onChange={(e) => { setCustomAmount(e.target.value); setSelectedAmount(0); }}
             className="w-full border-2 border-gray-200 rounded-xl py-3 pl-10 pr-4 text-left text-lg focus:outline-none focus:border-blue-500 placeholder-gray-400 font-semibold transition-all duration-150"
@@ -213,7 +214,7 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            Secure Payment - Directly supports this employee.
+            Secure payment · Thank you for your support!
           </div>
           <p className="text-[10px] text-gray-400 uppercase tracking-widest font-semibold">Powered by ScanTippr</p>
         </div>
