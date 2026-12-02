@@ -116,14 +116,21 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
             )}
           </div>
           
-          <h1 className="text-2xl font-bold text-gray-800 mb-1">
+          <h1 className="text-3xl font-extrabold text-gray-900 mb-1">
             {guard.first_name} {guard.last_name}
           </h1>
-          
-          {/* 4. Polished visual hierarchy for Company and Job Title */}
-          <p className="text-gray-600 font-medium text-sm">{company?.name}</p>
+
+          {company?.name && (
+            <p className="text-gray-600 font-medium text-sm">{company.name}</p>
+          )}
           {(guard.job_title || guard.location) && (
-            <p className="text-gray-400 text-xs font-semibold uppercase tracking-wider mt-0.5">{guard.job_title}{guard.job_title && guard.location ? ' • ' : ''}{guard.location}</p>
+            <div className="flex items-center justify-center gap-3 mt-1">
+              <span className="h-px w-8 bg-gray-900"></span>
+              <p className="text-gray-500 text-xs font-semibold uppercase tracking-[0.2em]">
+                {guard.job_title}{guard.job_title && guard.location ? ' • ' : ''}{guard.location}
+              </p>
+              <span className="h-px w-8 bg-gray-900"></span>
+            </div>
           )}
         </div>
 
