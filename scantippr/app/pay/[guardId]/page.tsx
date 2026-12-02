@@ -102,7 +102,7 @@ export default function PayPage({ params }: { params: Promise<{ guardId: string 
         {/* Guard photo and info */}
         <div className="text-center mb-4">
           {/* 3. Added border and shadow to make the photo pop off the white page background */}
-          <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden bg-gray-100 flex items-center justify-center border-4 border-gray-100 shadow-sm">
+          <div className="w-32 h-32 rounded-full mx-auto mb-4 overflow-hidden bg-gray-100 flex items-center justify-center border-4 border-gray-100 shadow-sm">
             {guard.photo_url ? (
               <img
                 src={guard.photo_url}
