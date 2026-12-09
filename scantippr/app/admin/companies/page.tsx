@@ -26,7 +26,7 @@ export default async function CompaniesPage() {
   const enriched = (companies ?? []).map(c => {
     const companyGuards = (guards ?? []).filter(g => g.company_id === c.id)
     const activeEmployees = companyGuards.filter(g => g.is_active).length
-    const companyTx = (transactions ?? []).filter(tx => tx.company_id === c.id && tx.payment_status === 'complete')
+    const companyTx = (transactions ?? []).filter(tx => tx.company_id === c.id && ['complete', 'completed'].includes(tx.payment_status))
     const totalDonations = companyTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
     const thisMonth = companyTx.filter(tx => tx.created_at >= firstOfMonth).reduce((s, tx) => s + (tx.amount ?? 0), 0)
     return { ...c, activeEmployees, totalEmployees: companyGuards.length, totalDonations, thisMonth }

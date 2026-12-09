@@ -28,7 +28,7 @@ export default async function CompanyProfilePage({ params, searchParams }: { par
     supabase.from('payout_periods').select('*, payout_line_items(*)').eq('recipient_id', id).eq('recipient_type', 'company').order('period_month', { ascending: false }).limit(12),
   ])
 
-  const completedTx = (transactions ?? []).filter(tx => tx.payment_status === 'complete')
+  const completedTx = (transactions ?? []).filter(tx => ['complete', 'completed'].includes(tx.payment_status))
   const totalDonations = completedTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const thisMonthDonations = completedTx.filter(tx => tx.created_at >= firstOfMonth).reduce((s, tx) => s + (tx.amount ?? 0), 0)
 

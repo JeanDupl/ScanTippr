@@ -15,7 +15,7 @@ export default async function EmployeesPage() {
   ])
 
   const enriched = (guards ?? []).map(g => {
-    const gtx = (transactions ?? []).filter(tx => tx.guard_id === g.id && tx.payment_status === 'complete')
+    const gtx = (transactions ?? []).filter(tx => tx.guard_id === g.id && ['complete', 'completed'].includes(tx.payment_status))
     const totalDonations = gtx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
     const company = (companies ?? []).find(c => c.id === g.company_id)
     return { ...g, totalDonations, companyName: company?.name ?? '—' }

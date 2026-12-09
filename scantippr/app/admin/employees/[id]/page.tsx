@@ -23,7 +23,7 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
   ])
 
   const firstOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()
-  const completedTx = (transactions ?? []).filter(tx => tx.payment_status === 'complete')
+  const completedTx = (transactions ?? []).filter(tx => ['complete', 'completed'].includes(tx.payment_status))
   const totalDonations = completedTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const thisMonth = completedTx.filter(tx => tx.created_at >= firstOfMonth).reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const fee = calculateEmployeeFee(totalDonations)

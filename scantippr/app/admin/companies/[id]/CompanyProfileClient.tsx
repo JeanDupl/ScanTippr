@@ -16,7 +16,7 @@ const TABS = ['Overview', 'Employees', 'Transactions', 'Reports', 'QR Cards', 'P
 type Tab = typeof TABS[number]
 
 const statusStyle = (status: string) => {
-  if (status === 'complete') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
+  if (status === 'complete' || status === 'completed') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
   if (status === 'failed') return { bg: '#FEF2F2', color: '#B91C1C', label: 'Failed' }
   return { bg: '#FFFBEB', color: '#B45309', label: status ?? 'Pending' }
 }
@@ -100,7 +100,7 @@ export default function CompanyProfileClient({
   }
 
   const activeEmployees = guardsList.filter(g => g.is_active).length
-  const completedTx = transactions.filter(tx => tx.payment_status === 'complete')
+  const completedTx = transactions.filter(tx => ['complete', 'completed'].includes(tx.payment_status))
 
   // Guard totals for reports tab
   const guardTotals = guardsList.map(g => {

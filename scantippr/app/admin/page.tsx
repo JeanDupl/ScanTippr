@@ -31,7 +31,7 @@ export default async function AdminDashboard() {
     supabase.from('companies').select('id, name'),
   ])
 
-  const completedTx = allTx?.filter(tx => tx.payment_status === 'complete') ?? []
+  const completedTx = allTx?.filter(tx => ['complete', 'completed'].includes(tx.payment_status)) ?? []
   const totalDonations = completedTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const thisMonthTx = completedTx.filter(tx => tx.created_at >= firstOfMonth)
   const lastMonthTx = completedTx.filter(tx => tx.created_at >= firstOfLastMonth && tx.created_at < firstOfMonth)
@@ -46,7 +46,7 @@ export default async function AdminDashboard() {
   const companyName = (id: string) => companies?.find(c => c.id === id)?.name ?? '—'
 
   const statusStyle = (status: string) => {
-    if (status === 'complete') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
+    if (status === 'complete' || status === 'completed') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
     if (status === 'failed') return { bg: '#FEF2F2', color: '#B91C1C', label: 'Failed' }
     return { bg: '#FFFBEB', color: '#B45309', label: status ?? 'Pending' }
   }

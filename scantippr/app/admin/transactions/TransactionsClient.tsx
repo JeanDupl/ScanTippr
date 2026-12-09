@@ -5,7 +5,7 @@ const fmtCurrency = (n: number) =>
   'R' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 const statusStyle = (status: string) => {
-  if (status === 'complete') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
+  if (status === 'complete' || status === 'completed') return { bg: '#F0FDF4', color: '#15803D', label: 'Complete' }
   if (status === 'failed') return { bg: '#FEF2F2', color: '#B91C1C', label: 'Failed' }
   return { bg: '#FFFBEB', color: '#B45309', label: status ?? 'Pending' }
 }
@@ -39,7 +39,7 @@ export default function TransactionsClient({ transactions, guards, companies }: 
     return inRange && inCompany && inStatus && inSearch
   }), [transactions, from, to, companyFilter, statusFilter, search])
 
-  const total = filtered.filter(tx => tx.payment_status === 'complete').reduce((s, tx) => s + (tx.amount ?? 0), 0)
+  const total = filtered.filter(tx => ['complete', 'completed'].includes(tx.payment_status)).reduce((s, tx) => s + (tx.amount ?? 0), 0)
 
   const exportCSV = () => {
     const rows = [
@@ -78,7 +78,7 @@ export default function TransactionsClient({ transactions, guards, companies }: 
         {[
           { label: 'Filtered Transactions', value: filtered.length },
           { label: 'Completed Amount', value: fmtCurrency(total) },
-          { label: 'Completed Count', value: filtered.filter(tx => tx.payment_status === 'complete').length },
+          { label: 'Completed Count', value: filtered.filter(tx => ['complete', 'completed'].includes(tx.payment_status)).length },
         ].map(stat => (
           <div key={stat.label} style={{ background: '#fff', borderRadius: '10px', padding: '14px 20px', border: '1px solid #E5E7EB', boxShadow: '0 1px 2px rgba(0,0,0,0.03)', minWidth: '160px' }}>
             <p style={{ margin: '0 0 4px', fontSize: '11px', fontWeight: 600, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{stat.label}</p>
@@ -109,7 +109,7 @@ export default function TransactionsClient({ transactions, guards, companies }: 
           </select>
           <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={{ padding: '8px 12px', border: '1px solid #E5E7EB', borderRadius: '8px', fontSize: '13px', background: '#fff', outline: 'none' }}>
             <option value="all">All Statuses</option>
-            <option value="complete">Complete</option>
+            <option value="completed">Completed</option>
             <option value="pending">Pending</option>
             <option value="failed">Failed</option>
           </select>
