@@ -49,8 +49,8 @@ function getCurrentWeekRange(): { start: string; end: string } {
   const sunday = new Date(monday)
   sunday.setDate(monday.getDate() + 6)
   return {
-    start: monday.toISOString().split('T')[0],
-    end:   sunday.toISOString().split('T')[0],
+    start: new Date(monday.getTime() - monday.getTimezoneOffset() * 60000).toISOString().split('T')[0],
+    end:   new Date(sunday.getTime() - sunday.getTimezoneOffset() * 60000).toISOString().split('T')[0],
   }
 }
 
@@ -60,8 +60,8 @@ function getPreviousMonthRange(): { start: string; end: string } {
   const first = new Date(now.getFullYear(), now.getMonth() - 1, 1)
   const last  = new Date(now.getFullYear(), now.getMonth(), 0)
   return {
-    start: first.toISOString().split('T')[0],
-    end:   last.toISOString().split('T')[0],
+    start: new Date(first.getTime() - first.getTimezoneOffset() * 60000).toISOString().split('T')[0],
+    end:   new Date(last.getTime() - last.getTimezoneOffset() * 60000).toISOString().split('T')[0],
   }
 }
 
