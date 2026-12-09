@@ -150,4 +150,6 @@ export type CalculationResult =
   | { success: true; summary: PayoutSummary }
   | { success: false; error: string }
 
-export const SCANTIPPR_FEE_CAP = 150
+export const SCANTIPPR_FEE_RATE = 0.075   // 7.5% of each tip, no cap
+export const PAYOUT_FEE = 3               // R3 per payout instruction, charged to the recipient
+export const MIN_PAYOUT_GROSS = 50        // below this no payout is created and tips stay unpaid

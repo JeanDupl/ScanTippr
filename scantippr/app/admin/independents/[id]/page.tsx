@@ -1,3 +1,4 @@
+import { calculateEmployeeFee } from '../../../../lib/payouts/calculatePayouts'
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import IndependentProfileClient from './IndependentProfileClient'
@@ -30,7 +31,7 @@ export default async function IndependentProfilePage({ params }: { params: Promi
   const totalDonations = completedTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const firstOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()
   const thisMonth = completedTx.filter(tx => tx.created_at >= firstOfMonth).reduce((s, tx) => s + (tx.amount ?? 0), 0)
-  const fee = Math.min(150, totalDonations)
+  const fee = calculateEmployeeFee(totalDonations)
   const net = totalDonations - fee
 
   return (

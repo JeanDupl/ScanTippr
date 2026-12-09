@@ -1,3 +1,4 @@
+import { calculateEmployeeFee } from '../../../../lib/payouts/calculatePayouts'
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import EmployeeProfileClient from './EmployeeProfileClient'
@@ -25,7 +26,7 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
   const completedTx = (transactions ?? []).filter(tx => tx.payment_status === 'complete')
   const totalDonations = completedTx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
   const thisMonth = completedTx.filter(tx => tx.created_at >= firstOfMonth).reduce((s, tx) => s + (tx.amount ?? 0), 0)
-  const fee = Math.min(150, totalDonations)
+  const fee = calculateEmployeeFee(totalDonations)
   const net = totalDonations - fee
 
   return (

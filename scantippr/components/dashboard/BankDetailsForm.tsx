@@ -287,12 +287,13 @@ export default function BankDetailsForm({
           <li>Donations are collected by Ozow on your behalf</li>
           <li>At month-end, ScanTippr calculates each employee's net amount</li>
           <li>
-            ScanTippr fee per employee:{' '}
+            ScanTippr fee:{' '}
             <span className="font-medium text-slate-700">
-              MIN(R150, employee's monthly donations)
+              7.5% of donations received, plus R3 per payout
             </span>
           </li>
           <li>The combined net amount is paid to your company account via Ozow</li>
+          <li>Balances below R50 are held until your next payout</li>
           <li>Use the Reports section to see individual employee breakdowns for payroll</li>
         </ul>
       </div>

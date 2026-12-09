@@ -12,7 +12,9 @@ import {
   BankSnapshot,
   CalculationResult,
   PeriodType,
-  SCANTIPPR_FEE_CAP,
+  SCANTIPPR_FEE_RATE,
+  PAYOUT_FEE,
+  MIN_PAYOUT_GROSS,
 } from './payoutTypes'
 
 export type { CalculationResult }
@@ -21,7 +23,7 @@ export type { CalculationResult }
 
 export function calculateEmployeeFee(grossAmount: number): number {
   if (grossAmount <= 0) return 0
-  return Math.min(SCANTIPPR_FEE_CAP, grossAmount)
+  return Math.min(grossAmount, round2(grossAmount * SCANTIPPR_FEE_RATE))
 }
 
 export function calculateEmployeeNet(grossAmount: number): number {
@@ -31,6 +33,14 @@ export function calculateEmployeeNet(grossAmount: number): number {
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100
+}
+
+function belowMinimum(gross: number): boolean {
+  return gross > 0 && gross < MIN_PAYOUT_GROSS
+}
+
+function minimumMessage(gross: number): string {
+  return `Tips of R${gross.toFixed(2)} are below the R${MIN_PAYOUT_GROSS} minimum payout. No payout was created and the tips stay unpaid.`
 }
 
 // ── Period helpers ───────────────────────────────────────────
@@ -54,7 +64,8 @@ function monthYearFromDate(
 
 function buildEmployeeLineItem(
   guard: Guard,
-  transactions: Transaction[]
+  transactions: Transaction[],
+  includePayoutFee = false
 ): EmployeeLineItem {
   const eligible = transactions.filter(
     (tx) =>
@@ -64,8 +75,9 @@ function buildEmployeeLineItem(
   )
 
   const grossAmount = round2(eligible.reduce((sum, tx) => sum + Number(tx.amount), 0))
-  const feeAmount   = round2(calculateEmployeeFee(grossAmount))
-  const netAmount   = round2(calculateEmployeeNet(grossAmount))
+  const payoutFee   = includePayoutFee && grossAmount > 0 ? PAYOUT_FEE : 0
+  const feeAmount   = round2(Math.min(grossAmount, calculateEmployeeFee(grossAmount) + payoutFee))
+  const netAmount   = round2(grossAmount - feeAmount)
 
   return {
     guardId:          guard.id,
@@ -133,8 +145,9 @@ export function calculateCompanyPayout(
   )
 
   const totalGross = round2(lineItems.reduce((sum, li) => sum + li.grossAmount, 0))
-  const totalFee   = round2(lineItems.reduce((sum, li) => sum + li.feeAmount,   0))
-  const totalNet   = round2(lineItems.reduce((sum, li) => sum + li.netAmount,   0))
+  if (belowMinimum(totalGross)) return { success: false, error: minimumMessage(totalGross) }
+  const totalFee   = round2(Math.min(totalGross, lineItems.reduce((sum, li) => sum + li.feeAmount, 0) + (totalGross > 0 ? PAYOUT_FEE : 0)))
+  const totalNet   = round2(totalGross - totalFee)
 
   const { periodMonth, periodYear } = monthYearFromDate(periodType, periodStart)
 
@@ -170,7 +183,8 @@ export function calculateIndividualPayout(
   const bankResult = validateBankDetails(guard, `${guard.first_name} ${guard.last_name}`)
   if (!bankResult.valid) return { success: false, error: bankResult.error }
 
-  const lineItem = buildEmployeeLineItem(guard, transactions)
+  const lineItem = buildEmployeeLineItem(guard, transactions, true)
+  if (belowMinimum(lineItem.grossAmount)) return { success: false, error: minimumMessage(lineItem.grossAmount) }
   const { periodMonth, periodYear } = monthYearFromDate(periodType, periodStart)
 
   const summary: PayoutSummary = {
@@ -223,7 +237,10 @@ export function calculateHybridPayouts(
     }
 
     const guardTxs = txByGuard.get(guard.id) ?? []
-    const lineItem = buildEmployeeLineItem(guard, guardTxs)
+    const lineItem = buildEmployeeLineItem(guard, guardTxs, true)
+    if (belowMinimum(lineItem.grossAmount)) {
+      return { guard, result: { success: false, error: minimumMessage(lineItem.grossAmount) } }
+    }
     const { periodMonth, periodYear } = monthYearFromDate(periodType, periodStart)
 
     const summary: PayoutSummary = {

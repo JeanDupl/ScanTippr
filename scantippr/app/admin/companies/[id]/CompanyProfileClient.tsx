@@ -1,4 +1,5 @@
 'use client'
+import { calculateEmployeeFee } from '../../../../lib/payouts/calculatePayouts'
 import { useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
@@ -105,7 +106,7 @@ export default function CompanyProfileClient({
   const guardTotals = guardsList.map(g => {
     const gtx = completedTx.filter(tx => tx.guard_id === g.id)
     const gross = gtx.reduce((s, tx) => s + (tx.amount ?? 0), 0)
-    const fee = Math.min(150, gross)
+    const fee = calculateEmployeeFee(gross)
     const net = gross - fee
     return { ...g, txCount: gtx.length, gross, fee, net }
   })
@@ -419,7 +420,7 @@ export default function CompanyProfileClient({
           <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #E5E7EB', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
             <div style={{ padding: '18px 24px', borderBottom: '1px solid #F3F4F6' }}>
               <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: '#0A0A0A' }}>Payout Summary — {company.name}</h2>
-              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#9CA3AF' }}>fee = MIN(R150, gross donations)</p>
+              <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#9CA3AF' }}>fee = 7.5% of gross donations (R3 payout fee added once per payout)</p>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
