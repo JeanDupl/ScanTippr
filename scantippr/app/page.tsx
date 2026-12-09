@@ -94,7 +94,7 @@ export default function Home() {
               <a href="#pricing" style={{ textDecoration: 'none', color: '#475569', fontSize: '15px', fontWeight: 700 }}>Pricing</a>
             </nav>
             <div>
-              <a href="mailto:info@scantippr.co.za?subject=Demo Request" style={{ padding: '8px 16px', fontSize: '13px', borderRadius: '6px', background: '#F97316', color: '#fff', textDecoration: 'none', fontWeight: 600, boxShadow: '0 4px 12px rgba(249,115,22,0.3)', whiteSpace: 'nowrap' }}>
+              <a href="mailto:jean076592@gmail.com?subject=Demo Request" style={{ padding: '8px 16px', fontSize: '13px', borderRadius: '6px', background: '#F97316', color: '#fff', textDecoration: 'none', fontWeight: 600, boxShadow: '0 4px 12px rgba(249,115,22,0.3)', whiteSpace: 'nowrap' }}>
                 Book a Demo
               </a>
             </div>
@@ -113,7 +113,7 @@ export default function Home() {
                 Let customers thank your security guards, car guards, fuel attendants and frontline staff with a simple QR scan.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-12 w-full sm:w-auto">
-                <a href="mailto:info@scantippr.co.za?subject=Demo Request" style={{ background: '#111111', color: '#fff', textDecoration: 'none', padding: '14px 28px', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%' }}>
+                <a href="mailto:jean076592@gmail.com?subject=Demo Request" style={{ background: '#111111', color: '#fff', textDecoration: 'none', padding: '14px 28px', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%' }}>
                   Book a Demo <span>→</span>
                 </a>
                 <a href="#how-it-works" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px 28px', background: '#fff', color: '#F97316', border: '2px solid #F97316', borderRadius: '8px', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
@@ -261,7 +261,7 @@ export default function Home() {
                 {
                   step: '05',
                   title: 'ScanTippr Deducts a Fee',
-                  body: 'ScanTippr charges R150 per employee per month — or the total tips received if less than R150. This fee is automatically deducted at payout time. No invoices, no upfront costs.',
+                  body: 'ScanTippr takes a small fee from the tips received. It is deducted automatically at payout time, so there are no invoices and no upfront costs. Contact us for pricing.',
                   icon: '💳',
                 },
                 {
@@ -393,95 +393,25 @@ export default function Home() {
         {/* Pricing */}
         <section id="pricing" style={{ padding: '60px 16px', background: '#F8FAFC', borderTop: '1px solid #E5E7EB' }}>
           <div className="responsive-container">
-            <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ fontSize: '42px', fontWeight: 900, color: '#000000', letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '12px' }}>Simple, Transparent Pricing</h2>
-              <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '580px', margin: '0 auto 8px auto' }}>Two straightforward fees — no surprises, no invoices for the tip fee.</p>
+            <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+              <h2 style={{ fontSize: '42px', fontWeight: 900, color: '#000000', letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '12px' }}>Pricing</h2>
+              <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '580px', margin: '0 auto' }}>No monthly fees and no setup costs. Contact us and we will put together a quote for your team.</p>
             </div>
 
-            {/* Fee explanation banner */}
-            <div style={{ maxWidth: '860px', margin: '0 auto 40px auto', background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: '14px', padding: '20px 28px', display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
-              <div style={{ fontSize: '24px', flexShrink: 0 }}>💡</div>
-              <div>
-                <p style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: 700, color: '#000000' }}>How the tip fee works</p>
-                <p style={{ margin: 0, fontSize: '13px', color: '#64748B', lineHeight: 1.7 }}>
-                  ScanTippr charges <strong>R150 per employee per month</strong> — or the total tips received if less than R150. This fee is automatically deducted from tips at payout time. You never receive an invoice for it and pay nothing upfront. The Platform & Support Fee below is billed separately.
-                </p>
-              </div>
+            <div style={{ maxWidth: '520px', margin: '0 auto', background: '#FFF', padding: '32px 28px', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#64748B', marginBottom: '16px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>What is included</h3>
+              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: '#475569', flex: 1 }}>
+                <li>✓ Branded QR cards</li>
+                <li>✓ Company dashboard and reporting</li>
+                <li>✓ Weekly and monthly payouts</li>
+                <li>✓ Transaction reports</li>
+                <li>✓ Support from the ScanTippr team</li>
+              </ul>
+              <a href="mailto:jean076592@gmail.com?subject=Pricing Enquiry" style={{ display: 'block', textDecoration: 'none', textAlign: 'center', padding: '12px 0', background: '#F97316', color: '#FFF', borderRadius: '8px', fontWeight: 700, fontSize: '14px' }}>Request a Quote</a>
             </div>
 
-            <div className="pricing-grid">
-              {/* Starter */}
-              <div style={{ background: '#FFF', padding: '28px 24px', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#64748B', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Starter</h3>
-                <div style={{ fontSize: '13px', color: '#94A3B8', marginBottom: '16px' }}>1 – 9 employees</div>
-                <div style={{ fontSize: '36px', fontWeight: 900, color: '#000000', marginBottom: '4px' }}>R149<span style={{ fontSize: '14px', color: '#64748B', fontWeight: 500 }}>/month</span></div>
-                <div style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '24px' }}>Platform & Support Fee</div>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#475569', flex: 1 }}>
-                  <li>✓ Up to 9 employees</li>
-                  <li>✓ Branded QR cards</li>
-                  <li>✓ Company dashboard</li>
-                  <li>✓ Weekly & monthly payouts</li>
-                  <li>✓ Transaction reports</li>
-                </ul>
-                <a href="mailto:info@scantippr.co.za?subject=Starter Plan" style={{ display: 'block', textDecoration: 'none', textAlign: 'center', padding: '11px 0', border: '2px solid #000000', color: '#000000', borderRadius: '8px', fontWeight: 600, fontSize: '13px' }}>Get Started</a>
-              </div>
-
-              {/* Growth */}
-              <div style={{ background: '#FFF', padding: '28px 24px', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#64748B', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Growth</h3>
-                <div style={{ fontSize: '13px', color: '#94A3B8', marginBottom: '16px' }}>10 – 49 employees</div>
-                <div style={{ fontSize: '36px', fontWeight: 900, color: '#000000', marginBottom: '4px' }}>R399<span style={{ fontSize: '14px', color: '#64748B', fontWeight: 500 }}>/month</span></div>
-                <div style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '24px' }}>Platform & Support Fee</div>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#475569', flex: 1 }}>
-                  <li>✓ Up to 49 employees</li>
-                  <li>✓ Branded QR cards</li>
-                  <li>✓ Company dashboard</li>
-                  <li>✓ Weekly & monthly payouts</li>
-                  <li>✓ Transaction reports</li>
-                  <li>✓ Priority support</li>
-                </ul>
-                <a href="mailto:info@scantippr.co.za?subject=Growth Plan" style={{ display: 'block', textDecoration: 'none', textAlign: 'center', padding: '11px 0', border: '2px solid #000000', color: '#000000', borderRadius: '8px', fontWeight: 600, fontSize: '13px' }}>Get Started</a>
-              </div>
-
-              {/* Professional — featured */}
-              <div style={{ background: '#111111', color: '#FFF', padding: '28px 24px', borderRadius: '20px', border: '2px solid #F97316', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-                <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: '#F97316', color: '#FFF', padding: '3px 14px', borderRadius: '20px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap' }}>MOST POPULAR</div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#94A3B8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Professional</h3>
-                <div style={{ fontSize: '13px', color: '#64748B', marginBottom: '16px' }}>50 – 100 employees</div>
-                <div style={{ fontSize: '36px', fontWeight: 900, color: '#FFF', marginBottom: '4px' }}>R599<span style={{ fontSize: '14px', color: '#94A3B8', fontWeight: 500 }}>/month</span></div>
-                <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '24px' }}>Platform & Support Fee</div>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#94A3B8', flex: 1 }}>
-                  <li style={{ color: '#FFF' }}>✓ Up to 100 employees</li>
-                  <li style={{ color: '#FFF' }}>✓ Custom branded QR cards</li>
-                  <li style={{ color: '#FFF' }}>✓ Full dashboard suite</li>
-                  <li style={{ color: '#FFF' }}>✓ Weekly & monthly payouts</li>
-                  <li style={{ color: '#FFF' }}>✓ Advanced reporting</li>
-                  <li style={{ color: '#FFF' }}>✓ Dedicated support</li>
-                </ul>
-                <a href="mailto:info@scantippr.co.za?subject=Professional Plan" style={{ display: 'block', textDecoration: 'none', textAlign: 'center', padding: '12px 0', background: '#F97316', color: '#FFF', borderRadius: '8px', fontWeight: 700, fontSize: '13px' }}>Get Started</a>
-              </div>
-
-              {/* Enterprise */}
-              <div style={{ background: '#FFF', padding: '28px 24px', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#64748B', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Enterprise</h3>
-                <div style={{ fontSize: '13px', color: '#94A3B8', marginBottom: '16px' }}>101+ employees</div>
-                <div style={{ fontSize: '36px', fontWeight: 900, color: '#000000', marginBottom: '4px' }}>Custom</div>
-                <div style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '24px' }}>Tailored pricing</div>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#475569', flex: 1 }}>
-                  <li>✓ Unlimited employees</li>
-                  <li>✓ Multi-branch management</li>
-                  <li>✓ Custom QR card branding</li>
-                  <li>✓ Weekly & monthly payouts</li>
-                  <li>✓ Custom reporting</li>
-                  <li>✓ Dedicated account manager</li>
-                </ul>
-                <a href="mailto:info@scantippr.co.za?subject=Enterprise Enquiry" style={{ display: 'block', textDecoration: 'none', textAlign: 'center', padding: '11px 0', border: '2px solid #F97316', color: '#F97316', borderRadius: '8px', fontWeight: 600, fontSize: '13px' }}>Contact Us</a>
-              </div>
-            </div>
-
-            {/* Tip fee reminder */}
             <p style={{ textAlign: 'center', fontSize: '13px', color: '#94A3B8', marginTop: '24px' }}>
-              All plans include the R150/employee/month tip fee, automatically deducted from tips at payout. No separate invoice.
+              A small fee is deducted automatically from tips at payout. There are no invoices and nothing to pay upfront.
             </p>
           </div>
         </section>
@@ -497,7 +427,7 @@ export default function Home() {
               {[
                 { q: "How does ScanTippr work?", a: "Every employee is assigned a unique, branded QR card. When a customer scans it with their phone camera, it launches a secure tipping page instantly — no app required. The customer selects an amount and pays via Ozow instant EFT. The tip is recorded in real time and paid out to the company or employee at the end of the payout period." },
                 { q: "What payment methods are supported?", a: "All payments are processed by Ozow — South Africa's leading instant EFT provider. Customers can pay via instant EFT from any major South African bank, Capitec Pay, ABSA Pay, Apple Pay, and Google Pay. No card details are stored by ScanTippr." },
-                { q: "How much does ScanTippr charge?", a: "There are two fees. First, a tip fee of R150 per employee per month (or the total tips if less than R150) — this is automatically deducted from tips at payout, no invoice. Second, a Platform & Support Fee based on your team size: R149/month (1–9 employees), R399/month (10–49), R599/month (50–100), or custom pricing for 101+. The platform fee is invoiced monthly." },
+                { q: "How much does ScanTippr charge?", a: "ScanTippr has no monthly fees and no setup costs. A small fee is deducted automatically from tips at payout, so you never receive an invoice for it. Contact us for pricing and we will put together a quote for your team." },
                 { q: "How quickly do employees receive payouts?", a: "Payouts are processed weekly or monthly — you choose. ScanTippr initiates the payout via Ozow and the money is in the recipient's bank account within 1–2 business days depending on the bank." },
                 { q: "Can we customise our QR cards?", a: "Yes, fully. Your company dashboard gives you control over card branding, colours, and layout. For professional and enterprise clients we can produce fully custom-designed cards matching your corporate identity." },
                 { q: "Do customers need an app?", a: "No. Customers simply point their phone camera at the QR code — it opens a web page in their browser. No app download, no registration required." },
@@ -520,8 +450,8 @@ export default function Home() {
             <h2 style={{ fontSize: '42px', fontWeight: 900, marginBottom: '16px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Ready to modernize employee appreciation?</h2>
             <p style={{ fontSize: '16px', color: '#94A3B8', marginBottom: '32px' }}>Join leading enterprises making employee appreciation secure, structured, and modern.</p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
-              <a href="mailto:info@scantippr.co.za?subject=Demo Request" style={{ padding: '14px 28px', background: '#F97316', color: '#FFF', borderRadius: '10px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 14px rgba(249,115,22,0.4)' }}>Book a Demo</a>
-              <a href="mailto:info@scantippr.co.za" style={{ padding: '14px 28px', border: '2px solid rgba(255,255,255,0.2)', color: '#FFF', borderRadius: '10px', fontWeight: 600, textDecoration: 'none' }}>Contact Sales</a>
+              <a href="mailto:jean076592@gmail.com?subject=Demo Request" style={{ padding: '14px 28px', background: '#F97316', color: '#FFF', borderRadius: '10px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 14px rgba(249,115,22,0.4)' }}>Book a Demo</a>
+              <a href="mailto:jean076592@gmail.com" style={{ padding: '14px 28px', border: '2px solid rgba(255,255,255,0.2)', color: '#FFF', borderRadius: '10px', fontWeight: 600, textDecoration: 'none' }}>Contact Sales</a>
             </div>
           </div>
           <div style={{ marginTop: '60px', borderTop: '1px solid rgba(249,115,22,0.3)', width: '100%' }} />
@@ -554,7 +484,7 @@ export default function Home() {
               <div>
                 <h4 style={{ color: '#FFF', fontSize: '15px', fontWeight: 700, marginBottom: '16px' }}>Contact</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#94A3B8' }}>
-                  <span>✉️ info@scantippr.co.za</span>
+                  <span>✉️ jean076592@gmail.com</span>
                   <span>📍 South Africa</span>
                 </div>
               </div>
