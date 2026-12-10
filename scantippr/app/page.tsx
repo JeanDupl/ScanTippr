@@ -492,8 +492,8 @@ export default function Home() {
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#64748B', flexWrap: 'wrap', gap: '12px' }}>
               <span>© 2026 ScanTippr. All rights reserved.</span>
               <div style={{ display: 'flex', gap: '16px' }}>
-                <span style={{ cursor: 'pointer' }}>Privacy Policy</span>
-                <span style={{ cursor: 'pointer' }}>Terms of Service</span>
+                <a href="/privacy" style={{ cursor: 'pointer', color: 'inherit', textDecoration: 'none' }}>Privacy Policy</a>
+                <a href="/terms" style={{ cursor: 'pointer', color: 'inherit', textDecoration: 'none' }}>Terms of Service</a>
               </div>
             </div>
           </div>
